@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Gentle Mystery Just for You</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Cute + Goofy Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&family=Comic+Neue:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<!-- Essay Modal -->
+<div id="essayModal" class="modal">
+  <div class="modal-content">
+    <h3 id="essayTitle"></h3>
+    <p id="essayText"></p>
+    <button class="btn" onclick="closeEssay()">Mark as Solved</button>
+  </div>
+</div>
+<body>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn">♪</button>
+
+  <!-- Falling petals -->
+  <div class="petals"></div>
+
+  <div class="overlay">
+
+   <section class="section active" id="intro">
+  <h1>PRIVATE FLOWER CASE FILE</h1>
+  <p class="subtitle">Filed by Detective Zane Blanc</p>
+
+  <p class="center">
+    I am Detective Zane Blanc pinaka poging detective.<br>
+    I’ll be here with you the whole way.<br>
+    This case isn’t dangerous — just delicate.<br>
+    Let’s solve it together.
+  </p>
+
+  <div class="center">
+    <button class="btn" onclick="startCase()">Begin Investigation</button>
+  </div>
+</section>
+
+    <!-- PUZZLE -->
+    <section class="section" id="scene">
+      <h2>The Garden Scene </h2>
+      <p class="center">Click every flower.</p>
+
+      <div class="clue" onclick="openEssay(1)">
+  <img src="flower1.jpg">
+  <span>Lavender Note</span>
+</div>
+
+<div class="clue" onclick="openEssay(2)">
+  <img src="flower2.jpg">
+  <span>Violet Petal</span>
+</div>
+
+<div class="clue" onclick="openEssay(3)">
+  <img src="flower3.jpg">
+  <span>Old Photograph</span>
+</div>
+<div class="clue" onclick="openEssay(4)">
+  <img src="flower4.jpg">
+  <span>Final Bloom</span>
+</div>
+
+      <div class="center input-area">
+        <input type="text" id="code" placeholder="_ _ _ _">
+        <button class="btn" onclick="checkCode()">Unlock</button>
+      </div>
+      <p class="center timer">
+  Time Remaining: <span id="time">05:00</span>
+</p>
+    </section>
+
+    <!-- FAKE ENDING -->
+    <section class="section" id="fake">
+      <h2>Case Closed</h2>
+      <p class="center">Nothing else was found.</p>
+      <p class="center">…or was there?</p>
+      <div class="center">
+        <button class="btn" onclick="goTo('final')">Wait</button>
+      </div>
+    </section>
+
+    <!-- REAL LETTER -->
+    <section class="section" id="final">
+      <h2>Happy Birthday Eisha!💜 </h2>
+
+      <div class="letter goofy">
+        <!-- YOU WILL PUT THE LETTER HERE -->
+        <p>Happy birthday eisha!! 🫶💜
+
+i just wanted to take a moment to tell you how special you are to me. honestly, words will never fully capture it, pero i hope this gets close enough. honest to goodness you’re genuinely one of the most amazing people i’ve ever met. your smile, your laugh, the way you light up even the smallest moments hehe it all makes the world a better place. i feel so lucky na nakikilala kita at na-experience ko yung energy mo, yung pagkacaring mo, and everything that makes you YOU.
+
+i’m kinda sad kasi i couldn’t give you the actual gift i planned 😔 kase no pasok and everything it just didn’t happen, but uh this is my little placeholder for now hehe. I hope you enjoy it and feel a little bit of how much you mean to me. i promise i’ll make it up to you, and when i do, it’s gonna be worth the wait hehehehe
+
+also, i wanna say it again i love you BSJSBSJSSISJSKSHBS like really, properly love you. and i mean it in that “i like you so much i can’t stop thinking about you, your laugh, your smile, when u asar asar me, everything” kinda way. yea, i’m hopeless, i know. but it’s true!! and you’re probably rolling your eyes at me right now, but it had to be said. i just thought u deserved to know heh
+
+also i just wanna say, you’re literally the pretiest, most amazing, funniest, kindest, and genuinely just. wow. hooman i know. like honestly, i don’t even know how you do it, it’s not fair at all how awesome you are 😤 emi hehe
+
+thank you for being you 🫶 even when you’re being goofy, dramatic, or just doing your thing. even when we don’t talk much or when i annoy you (hehe maybe a little)(Alot pala), you’re still amazing. i love that i can be myself around you and that i can tell you anything, and somehow you still stick around. that’s huge for me. i love how you express yourself to me rin hehe
+
+oh and btw, i have a little secret promise for you, but that’s for the new year hehe 😏 you’ll have to wait for that surprise, it’s gonna be fun tho i swear ril ril!
+
+so enjoy today, eat a ton of food, laugh until your cheeks hurt, get spoiled (just a little) and know that someone "me" ehem* is thinking about you and smiling like a goof just because it’s your birthday. you deserve every bit of happiness today, eisha. i hope this year brings you so much joy and amazing moments ^^ and maybe a few moments with me too HEUHEUDHEUEH anobayannabanatpa
+
+happy birthday again, my labubuprincess27!! 🫶💛 can’t wait to talk to you soon and celebrate you however we can hwhehe
+      </div>
+
+      <div class="photo-row">
+        <img src="pic1.jpg">
+        <img src="pic2.jpg">
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<section class="section" id="timeout">
+  <h2>Time Ran Out</h2>
+  <p class="center">
+    Not every case is solved quickly.<br>
+    That’s okay. Some feelings take time.
+  </p>
+
+  <div class="center">
+    <button class="btn" onclick="goTo('final')">Continue</button>
+  </div>
+</section>
+<section class="section" id="wrongEnding">
+  <h2>Case Failed</h2>
+  <p class="center">
+    The evidence didn’t line up.<br>
+    But effort still matters.
+  </p>
+
+  <div class="center">
+    <button class="btn" onclick="goTo('final')">One Last Thing</button>
+  </div>
+</section>
+<section class="section" id="final" onmouseenter="generateLetter()">
+  <h2>Happy Birthday 💜</h2>
+
+  <div class="letter goofy">
+    <p id="dynamicLetter"></p>
+
+    <p>
+      This whole case was never about clues.<br>
+      It was about you.
+    </p>
+
+    <p>
+      Thank you for solving this with me.<br>
+      — Detective Zane
+    </p>
+  </div>
+
+  <div class="photo-row">
+    <img src="pic1.jpg">
+    <img src="pic2.jpg">
+  </div>
+</section>
+
+
